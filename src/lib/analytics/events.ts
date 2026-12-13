@@ -3,7 +3,9 @@
 // browser, server.ts in the webhook) sends it. No event carries an email, a name, an
 // address or card data: each property below is a number, a flag or a fixed word.
 
-export const HOME_SECTIONS = ["the-can", "why", "inside", "people", "lab"] as const;
+// The first six are the home page's screens (src/content/scroll-home.ts, SCREENS); the
+// rest are the sections of the page before it, kept so their past events still type.
+export const HOME_SECTIONS = ["hero", "turn", "fact", "ingredients", "record", "miami", "the-can", "why", "inside", "people", "lab"] as const;
 export type HomeSection = (typeof HOME_SECTIONS)[number];
 
 export const CHECKOUT_STEPS = ["contact", "shipping", "payment"] as const;

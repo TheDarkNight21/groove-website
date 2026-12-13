@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
+    "frames": "/opt/anaconda3/bin/python -I scripts/frames.py",
+    "placeholder-frames": "/opt/anaconda3/bin/python -I scripts/placeholder-frames.py && /opt/anaconda3/bin/python -I scripts/placeholder-ingredients.py && npm run frames",
     "brand-assets": "node scripts/brand-assets.mts",
     "stage-photos": "node scripts/stage-photos.mts",
     "stripe-catalog": "node scripts/stripe-catalog.mts"
@@ -16,6 +18,7 @@
     "@stripe/react-stripe-js": "^7.0.1",
     "@stripe/stripe-js": "^10.2.1",
     "@vercel/analytics": "^2.0.1",
+    "gsap": "^3.15.1",
     "next": "16.4.3",
     "posthog-js": "^1.447.10",
     "react": "19.3.0",

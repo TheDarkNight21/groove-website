@@ -1,0 +1,44 @@
+{
+  "placeholder": true,
+  "desktop": {
+    "dir": "/frames/turn",
+    "count": 120,
+    "width": 1000,
+    "height": 1600,
+    "mask": "/frames/derived/silhouette-desktop.png"
+  },
+  "mobile": {
+    "dir": "/frames/turn-mobile",
+    "count": 60,
+    "width": 562,
+    "height": 900,
+    "mask": "/frames/derived/silhouette-mobile.png"
+  },
+  "lid": {
+    "src": "/frames/lid.webp",
+    "width": 1200,
+    "height": 1200
+  },
+  "ingredients": {
+    "peach": {
+      "src": "/frames/ingredients/peach.webp",
+      "width": 480,
+      "height": 480
+    },
+    "mango": {
+      "src": "/frames/ingredients/mango.webp",
+      "width": 480,
+      "height": 480
+    },
+    "pineapple": {
+      "src": "/frames/ingredients/pineapple.webp",
+      "width": 480,
+      "height": 480
+    },
+    "green-coffee-bean": {
+      "src": "/frames/ingredients/green-coffee-bean.webp",
+      "width": 480,
+      "height": 480
+    }
+  }
+}

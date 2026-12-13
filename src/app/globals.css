@@ -1418,3 +1418,294 @@ body {
     margin-top: 0.875rem;
   }
 }
+
+/* ---------- The home page: six screens, one can (src/components/home/ScrollHome.tsx) ---------- */
+
+/* As served: six screens in a column, each with its still. With [data-scrub] (set once
+   the script runs and motion is allowed) the column becomes one pinned stage and the
+   stills give way to the canvas. Words never move in either: they only fade. */
+.sh {
+  /* The one curve. Everything on the page that eases, eases with it. */
+  --ease-groove: cubic-bezier(0.37, 0, 0.63, 1);
+  --ease-settle: var(--ease-groove);
+  --sh-can-h: 74svh;
+  --sh-can-y: 50%;
+  --sh-can-w: calc(var(--sh-can-h) * var(--sh-frame-ratio));
+  --sh-mask: var(--sh-mask-desktop);
+  --sh-scroll: var(--sh-scroll-desktop);
+  position: relative;
+  width: 100%;
+  background: var(--background);
+}
+.sh-stage {
+  position: relative;
+}
+.sh-topline {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-block: clamp(1.25rem, 3vh, 1.75rem);
+}
+.sh-object {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100svh;
+  pointer-events: none;
+}
+.sh-screen {
+  position: relative;
+  min-height: 100svh;
+}
+
+/* The can's box: the frame's own shape, centred. The silhouette lets the white ground
+   of a frame give way to whatever is behind it. */
+.sh-can {
+  position: absolute;
+  left: 50%;
+  top: var(--sh-can-y);
+  height: var(--sh-can-h);
+  aspect-ratio: var(--sh-frame-ratio);
+  transform: translate(-50%, -50%);
+  -webkit-mask: var(--sh-mask) center / 100% 100% no-repeat;
+  mask: var(--sh-mask) center / 100% 100% no-repeat;
+}
+.sh-can img,
+.sh-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sh-frame {
+  display: block;
+}
+.sh-canvas {
+  visibility: hidden;
+}
+.sh-canvas[data-ready] {
+  visibility: visible;
+}
+/* A band of light that crosses the can on the second screen. */
+.sh-sweep {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(100deg, transparent 45%, rgb(255 255 255 / 0.3) 50%, transparent 55%) no-repeat;
+  background-size: 300% 100%;
+  background-position: calc((1 - var(--sh-sweep-at, 0)) * 100%) 0;
+}
+
+/* The record with the lid at its centre. */
+.sh-record {
+  position: absolute;
+  left: 50%;
+  top: var(--sh-can-y);
+  width: min(62svh, 78vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.sh-record-box,
+.sh-record-disc,
+.sh-record-disc svg {
+  width: 100%;
+  height: 100%;
+}
+.sh-record-live {
+  opacity: 0;
+}
+.sh-flood {
+  position: absolute;
+  inset: 0;
+  background: var(--sh-flood);
+  opacity: 0;
+}
+
+/* Words: beside the can, at its middle. */
+.sh-copy {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(27rem, calc(50vw - var(--sh-can-w) / 2 - var(--gutter) - 1.5rem));
+}
+.sh-line {
+  font-size: clamp(1.6rem, 3.3vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.sh-fact-lines {
+  display: grid;
+  gap: 0.35em;
+}
+.sh-source {
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sh-note {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.sh-on-miami .eyebrow {
+  margin-bottom: 0.75rem;
+}
+.sh-closing {
+  margin-block: clamp(1.5rem, 5vh, 3rem) 1rem;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+.sh-terms {
+  margin-top: 0.9rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+.sh-on-miami {
+  background: var(--sh-flood);
+}
+
+/* The four ingredients stand round the can, two a side. */
+.sh-ingredients-copy {
+  position: static;
+  transform: none;
+  width: auto;
+}
+.sh-ingredients li {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  gap: 0.15rem;
+  width: 11rem;
+}
+.sh-ingredients img {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 0.6rem;
+}
+.sh-ingredients li[data-place$="left"] {
+  right: calc(50% + var(--sh-can-w) / 2 + 2rem);
+  justify-items: end;
+  text-align: right;
+}
+.sh-ingredients li[data-place$="right"] {
+  left: calc(50% + var(--sh-can-w) / 2 + 2rem);
+}
+.sh-ingredients li[data-place^="top"] {
+  top: 24%;
+}
+.sh-ingredients li[data-place^="bottom"] {
+  top: 58%;
+}
+.sh-label {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sh-label-detail {
+  color: var(--muted);
+}
+
+/* The record is wider than the can: its words keep clear of it. */
+@media (min-width: 768px) {
+  .sh-on-record .sh-copy {
+    width: min(27rem, calc(50vw - min(31svh, 39vw) - var(--gutter) - 4rem));
+  }
+}
+
+/* ----- Pinned: one stage, the scroll runs under it ----- */
+.sh[data-scrub] {
+  height: calc(100svh * (1 + (var(--sh-screens) - 1) * var(--sh-scroll)));
+}
+.sh[data-scrub] .sh-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.sh[data-scrub] .sh-screen {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  background: none;
+  pointer-events: none;
+}
+.sh[data-scrub] .sh-still {
+  display: none;
+}
+.sh[data-scrub] .sh-screen:not(.sh-on-hero) .sh-copy,
+.sh[data-scrub] .sh-ingredients li {
+  opacity: 0;
+}
+.sh:not([data-scrub]) .sh-record-live {
+  display: none;
+}
+
+/* ----- Phone: the can above, the words under it ----- */
+@media (max-width: 767px) {
+  .sh {
+    --sh-can-h: 52svh;
+    --sh-can-y: 37%;
+    --sh-mask: var(--sh-mask-mobile);
+    --sh-scroll: var(--sh-scroll-mobile);
+  }
+  .sh-copy {
+    top: 66svh;
+    right: var(--gutter);
+    width: auto;
+    transform: none;
+  }
+  .sh-record {
+    width: min(48svh, 82vw);
+  }
+  .sh-closing {
+    margin-block: 0.75rem 0.75rem;
+  }
+  .sh-source {
+    margin-top: 0.9rem;
+  }
+  /* Too narrow for words beside the can: the four sit in two rows under it. */
+  .sh-ingredients {
+    position: absolute;
+    top: 66svh;
+    left: var(--gutter);
+    right: var(--gutter);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem 1rem;
+  }
+  .sh-ingredients li,
+  .sh-ingredients li[data-place] {
+    position: static;
+    width: auto;
+    justify-items: start;
+    text-align: left;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.6rem;
+    align-items: center;
+  }
+  .sh-ingredients img {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0;
+    grid-row: span 2;
+  }
+}
+
+.home-footer {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}

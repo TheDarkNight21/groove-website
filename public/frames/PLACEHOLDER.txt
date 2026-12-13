@@ -1,0 +1,2 @@
+These frames are placeholders rendered from the Miami V3.4 can art by scripts/placeholder-frames.py.
+Replace this folder with the final frames, delete this file, and run `npm run frames`.
