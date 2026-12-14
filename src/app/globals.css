@@ -80,24 +80,6 @@ body {
   text-wrap: balance;
 }
 
-/* One phrase set apart: the orange of the can on the black stage, full black in grey
-   text. */
-.accent {
-  font-style: normal;
-}
-.hero .accent {
-  color: var(--accent, inherit);
-}
-.prose .accent {
-  color: var(--foreground);
-  font-weight: 500;
-}
-/* Body text never leaves one word alone on its last line. */
-.prose p,
-.ingredients dd {
-  text-wrap: pretty;
-}
-
 .statement {
   margin-top: 2rem;
   max-width: 36ch;
@@ -179,15 +161,6 @@ body {
   color: var(--background);
   font-size: 0.9375rem;
   letter-spacing: -0.01em;
-}
-.topbar-button {
-  transition:
-    transform 160ms var(--ease-settle),
-    background-color 160ms var(--ease-settle);
-}
-.topbar-button:active {
-  transform: scale(0.96);
-  transition-duration: 80ms;
 }
 .topbar-button:focus-visible {
   outline: 2px solid var(--foreground);
@@ -284,27 +257,6 @@ body {
   .hero .lede,
   .hero-facts {
     color: rgb(255 255 255 / 0.85);
-  }
-}
-
-/* Tablets held upright: there is room, so the can and the headline both step up
-   instead of sitting phone-sized in a tall screen. */
-@media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
-  .hero-can {
-    max-height: min(50svh, 36rem);
-  }
-  .hero .display {
-    font-size: clamp(2.5rem, 6.4vw, 3.5rem);
-  }
-  .hero .lede {
-    font-size: 1.125rem;
-  }
-  .hero-buy {
-    width: auto;
-  }
-  .hero .preorder-button {
-    width: auto;
-    min-width: 16rem;
   }
 }
 
@@ -747,33 +699,7 @@ body {
   color: var(--background);
   font-size: 1rem;
   letter-spacing: -0.01em;
-  transition:
-    transform 160ms var(--ease-settle),
-    background-color 160ms var(--ease-settle),
-    box-shadow 160ms var(--ease-settle);
-}
-/* With a mouse, the button answers before it is pressed: it lifts a little, and the
-   white one on the black stage takes the orange of the can. Touch screens have no
-   hover, so they keep the press alone. */
-@media (hover: hover) and (pointer: fine) {
-  .preorder-button:hover,
-  .topbar-button:hover {
-    transform: translateY(-1px) scale(1.02);
-    background: #2b2b2b;
-  }
-  .preorder-button:hover {
-    box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 0.18);
-  }
-  .hero .preorder-button:hover {
-    background: var(--accent, #fff);
-    box-shadow: 0 0.5rem 1.5rem rgb(255 160 106 / 0.28);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .preorder-button:hover,
-  .topbar-button:hover {
-    transform: none;
-  }
+  transition: transform 160ms var(--ease-settle), opacity 160ms var(--ease-settle);
 }
 .preorder-button:active {
   transform: scale(0.96);

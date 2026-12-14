@@ -6,11 +6,9 @@ import { HERO_BUY_ID, HERO_STAGE, Hero } from "@/components/Hero";
 import { Record } from "@/components/Record";
 import { TopBar } from "@/components/TopBar";
 import { PACK_PRICE_CENTS, TERMS } from "@/components/PreorderCta";
-import { CATALOG } from "@/content/catalog";
 import { LAB } from "@/content/lab";
 import { PRIVACY } from "@/content/privacy";
 import { PREORDER } from "@/content/preorder";
-import { Emphasis } from "@/components/Emphasis";
 import { IngredientIcon } from "@/components/IngredientIcon";
 import { AUDIENCE, INGREDIENTS, SITE, WHY } from "@/content/site";
 import { checkoutConfig } from "@/lib/checkout/config";
@@ -47,16 +45,13 @@ const PRODUCT_DATA = {
   },
 };
 
-// The flavour on the first screen; its orange is the page’s one accent colour.
-const [MIAMI] = CATALOG;
-
 const jsonLd = (data: object) => JSON.stringify(data).replace(/</g, "\\u003c");
 
 export default function Home() {
   // Warm Stripe for /preorder only when checkout can actually open.
   const checkout = checkoutConfig(process.env);
   return (
-    <main style={{ "--hero-stage": HERO_STAGE, "--accent": MIAMI.accent } as CSSProperties}>
+    <main style={{ "--hero-stage": HERO_STAGE } as CSSProperties}>
       {checkout.ok && <WarmStripe publishableKey={checkout.value.publishableKey} />}
       <SectionWatch />
       {/* JSON can't close the script tag once "<" is escaped. */}
@@ -80,9 +75,7 @@ export default function Home() {
           <blockquote className="pull">{WHY.quote}</blockquote>
           <div className="prose">
             {WHY.paragraphs.map((p) => (
-              <p key={p}>
-                <Emphasis line={p} phrase={WHY.emphasis} />
-              </p>
+              <p key={p}>{p}</p>
             ))}
           </div>
         </section>
