@@ -45,13 +45,15 @@ export const HERO = {
 export const SHORT_VERSION =
   "Groove is a premium sparkling energy drink for creators and people devoted to their craft. It gives you clean, steady energy that gets you into the work and keeps you there, without the harsh spike or the hard crash.";
 
-// The founders' own account, kept short: the pull quote, what explains it, the answer. No saliva percentage is given:
+// The founders' own account, kept short: the pull quote, then one short line per idea. No saliva percentage is given:
 // studies agree on "less", not on one figure.
 export const WHY = {
   quote: "I have type 1 diabetes, and I ran on energy drinks. My teeth paid for it first.",
   paragraphs: [
-    "Energy drinks are far more acidic than coffee. Saliva is what shields your teeth from that acid, and diabetes tends to leave you with less of it. So the two of us set out to make one with far less acid. Our rule: fewer ingredients, all from natural sources. We think a shorter label makes a drink that’s better for you.",
-    "We both put in long hours, and nobody should have to pay for that with their body. Diabetes teaches you early that your health is not something you get to spend.",
+    "Energy drinks are far more acidic than coffee.",
+    "Saliva shields your teeth from acid, and diabetes leaves you with less of it.",
+    "So the two of us are making one with far less acid, and fewer, natural ingredients.",
+    "Long hours shouldn’t be paid for with your body.",
   ],
 } as const;
 
