@@ -50,8 +50,8 @@ export const SHORT_VERSION =
 export const WHY = {
   quote: "I have type 1 diabetes, and I ran on energy drinks. My teeth paid for it first.",
   paragraphs: [
-    "Energy drinks are far more acidic than coffee. Saliva protects teeth from acid, and diabetes often means less of it. So my brother and I are making Groove much less acidic. We believe less is more: a short list of natural ingredients makes a better, healthier drink.",
-    "We’re brothers who work hard, and working hard shouldn’t cost you your health. With diabetes, your health is the one thing you can never trade away.",
+    "Energy drinks are far more acidic than coffee. Saliva is what shields your teeth from that acid, and diabetes tends to leave you with less of it. So the two of us set out to make one with far less acid. Our rule: fewer ingredients, all from natural sources. We think a shorter label makes a drink that’s better for you.",
+    "We both put in long hours, and nobody should have to pay for that with their body. Diabetes teaches you early that your health is not something you get to spend.",
   ],
 } as const;
 
