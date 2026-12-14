@@ -45,12 +45,14 @@ export default function Privacy() {
         </h2>
         <p className="statement">{optOut.statement}</p>
         {/* Plain links, so they work as full page loads: the choice is read when the page starts. */}
-        <a href={optOut.off.href} className="lab-link">
-          {optOut.off.label} →
-        </a>
-        <a href={optOut.on.href} className="lab-link">
-          {optOut.on.label} →
-        </a>
+        <p className="link-row">
+          <a href={optOut.off.href} className="lab-link">
+            {optOut.off.label} →
+          </a>
+          <a href={optOut.on.href} className="lab-link">
+            {optOut.on.label} →
+          </a>
+        </p>
       </section>
     </main>
   );

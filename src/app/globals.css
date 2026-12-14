@@ -392,7 +392,7 @@ body {
 }
 /* Which app the link opens, small and grey under the handle. */
 .social-app {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--muted);
 }
@@ -622,6 +622,12 @@ body {
 }
 .lab-link:hover {
   text-decoration: underline;
+}
+/* Two links side by side keep a gap, and wrap on a phone. */
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
 }
 
 .inquiry-unit {
@@ -1126,7 +1132,7 @@ body {
 /* The photo's line, under it at every size. */
 .gallery-caption {
   text-align: center;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1137,8 +1143,9 @@ body {
   justify-content: center;
   gap: 0.25rem;
 }
-/* Small dots, each in a 24 px tap target. */
+/* Small dots, each 24 px wide; the tap area reaches 44 px tall (see .tap-area rule). */
 .gallery-dot {
+  position: relative;
   display: grid;
   place-items: center;
   width: 1.5rem;
@@ -1530,4 +1537,37 @@ body {
   .hero-facts {
     margin-top: 0.5rem;
   }
+}
+
+/* Keyboard focus on text links matches the buttons: the site's own outline, in the
+   link's colour, so it is white over the black hero. :where keeps this weaker than any
+   link's own rule. */
+:where(a):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Tap areas: small links and controls stay the size they look, and an invisible
+   area around each brings the tappable height to about 44 px. */
+.wordmark,
+.not-found-link,
+.lab-link {
+  position: relative;
+}
+.wordmark::after,
+.not-found-link::after,
+.lab-link::after {
+  content: "";
+  position: absolute;
+  inset: -0.5625rem 0;
+}
+.gallery-dot::after {
+  content: "";
+  position: absolute;
+  inset: -0.625rem -0.125rem;
+}
+.gallery-arrow::after {
+  content: "";
+  position: absolute;
+  inset: -0.25rem;
 }
