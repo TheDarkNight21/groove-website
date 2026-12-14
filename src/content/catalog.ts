@@ -23,7 +23,8 @@ export type ProductImage = {
 // studio pictures of the Miami can as it is now (V3.4: the orange splash behind the
 // record; generated images, 2026-12-11, cropped to 4:5, the front view with the stray
 // marks at the can's edges taken out as scripts/hero-image.py does), and the line on
-// the back of the can (a Blender render). They picture a can that is not yet made, so no
+// the back of the can (generated 2026-12-14 from the earlier render of it, to be as
+// cold and wet as the others). They picture a can that is not yet made, so no
 // caption calls one a photograph of the product. Each 4:5 source is committed in
 // assets/products/ and `npm run stage-photos` scales and encodes it into
 // public/products/<name>.webp/.jpg. The homepage's own picture of the can is the hero's
@@ -120,11 +121,11 @@ export const CATALOG: readonly Product[] = [
         "The Miami Groove can on white, seen from above and to one side: the orange tab on the lid, MIAMI round the top, and the record on its orange splash.",
         "An orange tab on top.",
       ),
-      // The line printed on the back of the can, close (a Blender render).
+      // The line printed on the back of the can, close, cold and wet like the other two.
       stagePhoto(
-        "miami-line-stage",
-        "can-line.png",
-        "The back of the can, close: two lines of small black type, “For the ones who lose track of time.”",
+        "miami-line",
+        "v34-line.png",
+        "The back of the can, close, beaded with condensation: two lines of small black type, “For the ones who lose track of time.”",
         "For the ones who lose track of time.",
       ),
     ],
