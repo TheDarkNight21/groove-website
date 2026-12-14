@@ -71,43 +71,38 @@ export const AIM = {
   alt: "A line from most energy drinks to coffee, with a mark between them where Groove is aiming.",
 } as const;
 
-// What goes into the can, one picture each. The facts are the lab brief's (2026-11-12):
-// 120 mg caffeine; a Reb M, stevia and cane sugar sweetener system with no sucralose;
-// under 20 calories a serving (a target); vitamin C and B vitamins (amounts not yet set).
-// The pictures are generated stand-ins (assets/home/SOURCE.txt), so the words under them
-// name the ingredient and never call a picture a photograph.
+// What goes into the can: a picture each, what it is and why it is there. The facts are
+// the lab brief's (2026-11-12): 120 mg caffeine; a Reb M, stevia and cane sugar sweetener
+// system with no sucralose; under 20 calories a serving (a target); vitamin C and a B stack
+// (B3, B5, B6, B12), amounts not yet set. That Reb M is the least bitter part of the leaf
+// is from the formulation notes. The pictures are generated stand-ins
+// (assets/home/SOURCE.txt), so no words call one a photograph.
 export const INGREDIENTS = [
   {
-    image: "green-coffee-bean",
-    title: "120 mg caffeine",
-    body: "Purified natural caffeine from green coffee beans.",
-    alt: "Four unroasted green coffee beans.",
+    image: "green-coffee",
+    title: "Caffeine from green coffee beans",
+    body: "120 mg in every can. It is purified from coffee beans before they are roasted, so you get the caffeine without the coffee.",
+    alt: "A heap of unroasted green coffee beans on black slate.",
   },
   {
     image: "stevia",
     title: "Stevia Reb M",
-    body: "From the stevia leaf: the part that tastes closest to sugar. No sucralose.",
-    alt: "A sprig of fresh stevia leaves.",
+    body: "Reb M is the part of the stevia leaf that tastes most like sugar, without the bitter aftertaste stevia is known for. It keeps the sugar low with no sucralose.",
+    alt: "Fresh green stevia leaves on black slate.",
   },
   {
     image: "cane-sugar",
     title: "Organic cane sugar",
-    body: "A little real sugar. Under 20 calories a can is the target.",
-    alt: "A cut piece of sugar cane beside a small heap of golden cane sugar.",
+    body: "A little real sugar, for taste. We are aiming for under 20 calories a can.",
+    alt: "Golden cane sugar crystals with a cut piece of sugar cane, on black slate.",
   },
   {
     image: "vitamin-c",
     title: "Vitamin C",
-    body: "In every can, with B vitamins.",
-    alt: "A small heap of fine white vitamin C powder.",
+    body: "In every can, along with B vitamins: B3, B5, B6 and B12.",
+    alt: "A heap of fine white vitamin C powder on black slate.",
   },
 ] as const;
-
-// The can itself, held on screen while the ingredients go into it and it opens.
-export const CAN = {
-  closedAlt: "The Miami Groove can seen from above, cold and wet, its orange tab closed.",
-  openAlt: "The Miami Groove can seen from above, cold and wet, just opened.",
-} as const;
 
 // The carton and the can on black, beside the last Pre-order button.
 export const PACK = {

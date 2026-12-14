@@ -1,17 +1,16 @@
 THE HOMEPAGE'S PICTURES BELOW THE FIRST SCREEN
 
 Every picture here is a GENERATED IMAGE (Google Gemini, "Create image"), not a photograph.
-The ingredient stills are stand-ins for real ingredients; the can and the carton picture a can
-and a carton that are not yet made. Replace any of them with a real photograph when one exists.
-Made 2026-12-12 (green-coffee-bean) and 2026-12-14 (the rest).
+The ingredient pictures are stand-ins for real ingredients; the carton pictures a carton and a
+can that are not yet made. Replace any of them with a real photograph when one exists.
+Made 2026-12-14.
 
-green-coffee-bean.webp   already cut out (see website-scroll-home/scripts/ingredients/SOURCE.txt)
+green-coffee.jpg         the first of the series; prompt-green-coffee.txt
 stevia.jpg, cane-sugar.jpg, vitamin-c.jpg
-                         generated with the green coffee still attached as the lighting reference;
-                         prompts in prompt-<name>.txt
-can-above.jpg            hero-high-3 from company/research/scroll-experience/hero-ai
-can-above-open.jpg       an edit of can-above.jpg: the same picture, the can opened (prompt-can-above-open.txt)
-pack.jpg                 an edit of hero-pack-1: the carton's side panel blank (prompt-pack.txt)
+                         generated with green-coffee.jpg attached, so the four share one black
+                         slate surface and one light; prompts in prompt-<name>.txt
+pack.jpg                 an edit of hero-pack-1 (company/research/scroll-experience/hero-ai):
+                         the carton's side panel blank (prompt-pack.txt)
 
 home.json says how each is cut; `/opt/anaconda3/bin/python -I scripts/home-images.py` writes
 public/home/ and src/content/home-images.json.

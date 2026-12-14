@@ -7,7 +7,6 @@ import { CATALOG, LINE_PHOTO_NAME } from "../catalog";
 import { AIM, INGREDIENTS } from "../site";
 import { aimBetween } from "../../lib/scroll";
 import { barGround, offersPreorder, withSeen } from "../../components/TopBar";
-import { REACH, reachFor, waitingPlace } from "../../components/home/Pour";
 
 const publicFile = (url: string) => join(process.cwd(), "public", url);
 
@@ -20,14 +19,6 @@ describe("the homepage's pictures", () => {
       expect(picture.height).toBeGreaterThan(0);
       expect(alt.length, title).toBeGreaterThan(0);
       expect(body.length, title).toBeGreaterThan(0);
-    }
-  });
-  it("has the can closed and opened at one size, with its mouth on the picture", () => {
-    expect(existsSync(publicFile(pictures.can.closed))).toBe(true);
-    expect(existsSync(publicFile(pictures.can.open))).toBe(true);
-    for (const share of pictures.can.mouth) {
-      expect(share).toBeGreaterThan(0);
-      expect(share).toBeLessThan(1);
     }
   });
   it("has the carton at every width it offers", () => {
@@ -73,24 +64,5 @@ describe("the top bar", () => {
     const was = { a: true, b: false };
     expect(withSeen(was, "b", true)).toEqual({ a: true, b: true });
     expect(was).toEqual({ a: true, b: false });
-  });
-});
-
-describe("where the ingredients wait", () => {
-  it("is beside the can, never on it, alternating sides", () => {
-    fc.assert(
-      fc.property(fc.integer({ min: 1, max: 8 }), fc.double({ min: 0, max: 5000, noNaN: true }), fc.double({ min: 0, max: 2000, noNaN: true }), (count, stage, canWidth) => {
-        const reach = reachFor(stage, canWidth);
-        expect(reach).toBeGreaterThanOrEqual(REACH.min);
-        expect(reach).toBeLessThanOrEqual(REACH.max);
-        for (let i = 0; i < count; i++) {
-          const { x, y } = waitingPlace(i, count, reach);
-          expect(x < 0 || x > 1).toBe(true);
-          expect(x < 0).toBe(i % 2 === 0);
-          expect(y).toBeGreaterThan(0);
-          expect(y).toBeLessThan(1);
-        }
-      }),
-    );
   });
 });

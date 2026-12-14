@@ -1,35 +1,25 @@
 {
   "ingredients": {
-    "green-coffee-bean": {
-      "src": "/home/green-coffee-bean.webp",
-      "width": 720,
-      "height": 720
+    "green-coffee": {
+      "src": "/home/green-coffee.webp",
+      "width": 1400,
+      "height": 1050
     },
     "stevia": {
       "src": "/home/stevia.webp",
-      "width": 720,
-      "height": 720
+      "width": 1400,
+      "height": 1050
     },
     "cane-sugar": {
       "src": "/home/cane-sugar.webp",
-      "width": 720,
-      "height": 720
+      "width": 1400,
+      "height": 1050
     },
     "vitamin-c": {
       "src": "/home/vitamin-c.webp",
-      "width": 720,
-      "height": 720
+      "width": 1400,
+      "height": 1050
     }
-  },
-  "can": {
-    "closed": "/home/can-closed.webp",
-    "open": "/home/can-open.webp",
-    "width": 1000,
-    "height": 1916,
-    "mouth": [
-      0.5,
-      0.1087
-    ]
   },
   "pack": {
     "width": 1795,

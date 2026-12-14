@@ -410,142 +410,51 @@ body {
   }
 }
 
-/* ---------- What goes into it: four pictures ---------- */
+/* ---------- What goes into it: four pictures, each with what it is and why ---------- */
 
 .ingredients {
   margin-top: clamp(1.5rem, 4vw, 3rem);
   display: grid;
-  gap: clamp(2.5rem, 8vw, 3.5rem) clamp(1.5rem, 3vw, 3rem);
+  gap: clamp(3rem, 8vw, 5rem) clamp(1.5rem, 3vw, 3rem);
 }
-.ingredient {
-  margin: 0;
-}
-.ingredient img {
-  display: block;
-  width: 80%;
-  height: auto;
-  margin-inline: auto;
-}
-.ingredient figcaption {
-  display: grid;
-  gap: 0.4rem;
-  margin-top: 0.5rem;
-}
-.ingredient strong {
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-}
-.ingredient span {
-  max-width: 30ch;
-  color: var(--muted);
-}
-@media (min-width: 720px) {
+@media (min-width: 760px) {
   .ingredients {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (min-width: 1000px) {
-  .ingredients {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .ingredient img {
-    width: 100%;
-  }
+/* The photograph in a rounded tile, the words under it. */
+.ingredient-picture {
+  display: block;
+  overflow: hidden;
+  border-radius: clamp(1rem, 2vw, 1.75rem);
+  background: var(--vinyl);
 }
-/* Each picture rises into place as the row scrolls into view, one after the other.
-   Only rows the script has armed wait; everything else is simply there. */
-.ingredients[data-seen] > .ingredient {
-  transition: transform 900ms var(--ease-settle), opacity 600ms ease-out;
-  transition-delay: calc(var(--nth, 0) * 80ms);
+.ingredient-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-.ingredients[data-seen] > .ingredient:nth-child(2) { --nth: 1; }
-.ingredients[data-seen] > .ingredient:nth-child(3) { --nth: 2; }
-.ingredients[data-seen] > .ingredient:nth-child(4) { --nth: 3; }
-.ingredients[data-seen="false"] > .ingredient {
-  transform: translateY(24px);
-  opacity: 0;
-}
-
-/* ---------- The can, held on screen while the ingredients go into it ---------- */
-
-/* At rest the section is one screen: the words and the opened can. When the script is
-   driving it, it is several screens tall and the stage sticks, so scrolling moves the
-   pictures and not the page. */
-.pour {
-  background: var(--background);
-}
-.pour[data-live="true"] {
-  height: calc(var(--pour-screens) * 100vh);
-  height: calc(var(--pour-screens) * 100svh);
-}
-.pour-stage {
-  position: sticky;
-  top: 0;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  justify-items: center;
-  gap: clamp(0.75rem, 2svh, 1.5rem);
-  height: 100vh;
-  height: 100svh;
-  padding: calc(4.25rem + clamp(1rem, 3svh, 2.5rem)) var(--gutter) clamp(1rem, 3svh, 2.5rem);
-  overflow: clip;
-}
-.pour-words {
-  text-align: center;
-}
-.pour-title {
-  font-size: clamp(2rem, 5vw, 4rem);
-  line-height: 1.04;
-  letter-spacing: -0.05em;
+.ingredient h3 {
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.1;
   font-weight: 500;
+  letter-spacing: -0.04em;
 }
-.pour-flavor {
-  margin-top: 0.5rem;
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
+.ingredient p {
+  margin-top: 0.75rem;
+  max-width: 42ch;
+  line-height: 1.55;
   color: var(--muted);
 }
-/* The can's own box: everything in it is placed in shares of the can, so the
-   ingredients find its mouth at any size. */
-.pour-rig {
-  position: relative;
-  container-type: size;
-  height: 100%;
-  max-width: 50vw;
-  transform-origin: 50% 60%;
-  will-change: transform;
+/* Each one rises into place as it scrolls into view. Only tiles the script has armed
+   wait; everything else is simply there. */
+.ingredient[data-seen] {
+  transition: transform 900ms var(--ease-settle), opacity 600ms ease-out;
 }
-/* The can's shadow runs off the picture's left and bottom edges; they are feathered
-   into the page so the picture has no frame. */
-.pour-can {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  mask-image:
-    linear-gradient(to right, transparent, #000 14% 90%, transparent),
-    linear-gradient(#000 94%, transparent);
-  mask-composite: intersect;
-}
-.pour[data-live="true"] .pour-can-open {
+.ingredient[data-seen="false"] {
+  transform: translateY(24px);
   opacity: 0;
-}
-.pour-piece {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 50cqw;
-  height: auto;
-  opacity: 0;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
-@media (min-width: 900px) {
-  .pour-piece {
-    width: 78cqw;
-  }
 }
 
 /* ---------- The line on the can, and the record beside it ---------- */

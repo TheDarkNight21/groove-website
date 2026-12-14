@@ -9,11 +9,10 @@ import { PACK_PRICE_CENTS, TERMS } from "@/components/PreorderCta";
 import { LAB } from "@/content/lab";
 import { PRIVACY } from "@/content/privacy";
 import { PREORDER } from "@/content/preorder";
-import { AIM, CAN, INGREDIENTS, PACK, SITE, WHY } from "@/content/site";
+import { AIM, INGREDIENTS, PACK, SITE, WHY } from "@/content/site";
 import { CATALOG, LINE_PHOTO_NAME } from "@/content/catalog";
 import pictures from "@/content/home-images.json";
 import { AimLine } from "@/components/home/AimLine";
-import { Pour } from "@/components/home/Pour";
 import { Reveal } from "@/components/home/Reveal";
 import { PreorderLink } from "@/components/analytics/PreorderLink";
 import { StagePicture } from "@/components/product/StagePicture";
@@ -22,7 +21,7 @@ import { formatUsd } from "@/lib/preorder";
 import { checkoutConfig } from "@/lib/checkout/config";
 import { FollowGroove } from "@/components/FollowGroove";
 
-// The flavour on sale, named beside the can.
+// The flavour on sale.
 const [MIAMI] = CATALOG;
 
 // The can's back, with the line printed on it: the pre-order gallery's picture of it.
@@ -118,38 +117,19 @@ export default function Home() {
           <h2 id="inside" className="eyebrow">
             What goes into it
           </h2>
-          <Reveal className="ingredients">
+          <div className="ingredients">
             {INGREDIENTS.map(({ image, title, body, alt }) => (
-              <figure key={title} className="ingredient">
-                <picture className="bare-picture">
+              <Reveal key={title} className="ingredient">
+                <picture className="ingredient-picture">
                   <img src={pictures.ingredients[image].src} alt={alt} width={pictures.ingredients[image].width} height={pictures.ingredients[image].height} loading="lazy" decoding="async" />
                 </picture>
-                <figcaption>
-                  <strong>{title}</strong>
-                  <span>{body}</span>
-                </figcaption>
-              </figure>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </Reveal>
             ))}
-          </Reveal>
+          </div>
         </section>
-      </div>
 
-      {/* The can, held on screen while the ingredients go into it and it opens. */}
-      <Pour
-        headingId="can"
-        title={`${MIAMI.name}.`}
-        flavor={`${MIAMI.flavor}.`}
-        can={{
-          closed: { src: pictures.can.closed, alt: CAN.closedAlt },
-          open: { src: pictures.can.open, alt: CAN.openAlt },
-          width: pictures.can.width,
-          height: pictures.can.height,
-          mouth: { x: pictures.can.mouth[0], y: pictures.can.mouth[1] },
-        }}
-        ingredients={INGREDIENTS.map(({ image, alt }) => ({ src: pictures.ingredients[image].src, alt }))}
-      />
-
-      <div className="page">
         {/* The can says the line; the record turns beside it. */}
         <section aria-labelledby="people" className="block people">
           {LINE_PHOTO && (
