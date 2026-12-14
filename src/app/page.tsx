@@ -1,7 +1,8 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { SectionWatch } from "@/components/analytics/SectionWatch";
 import { WarmStripe } from "@/components/checkout/WarmStripe";
-import { HERO_BUY_ID, Hero } from "@/components/Hero";
+import { HERO_BUY_ID, HERO_STAGE, Hero } from "@/components/Hero";
 import { Record } from "@/components/Record";
 import { TopBar } from "@/components/TopBar";
 import { PACK_PRICE_CENTS, TERMS } from "@/components/PreorderCta";
@@ -51,80 +52,85 @@ export default function Home() {
   // Warm Stripe for /preorder only when checkout can actually open.
   const checkout = checkoutConfig(process.env);
   return (
-    <main className="page">
+    <main style={{ "--hero-stage": HERO_STAGE } as CSSProperties}>
       {checkout.ok && <WarmStripe publishableKey={checkout.value.publishableKey} />}
       <SectionWatch />
       {/* JSON can't close the script tag once "<" is escaped. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(STRUCTURED_DATA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(PRODUCT_DATA) }} />
-      {/* The first screen: the can, why you'd want it, and the button. The bar stays
-          with the reader and offers Pre-order once the hero's button is out of view. */}
+      {/* The first screen: the can, why you'd want it, and the button, on a black stage.
+          The bar stays with the reader and offers Pre-order once the hero's button is
+          out of view. */}
       <TopBar name={SITE.name} label={PREORDER.button} watchId={HERO_BUY_ID} />
       <div className="first-screen">
-        <Hero />
+        <div className="page">
+          <Hero />
+        </div>
       </div>
 
-      <section aria-labelledby="why" className="block">
-        <h2 id="why" className="eyebrow">
-          Why we’re building it
-        </h2>
-        <blockquote className="pull">{PULL_QUOTE}</blockquote>
-        <div className="prose">
-          {WHY.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="inside" className="block">
-        <h2 id="inside" className="eyebrow">
-          What goes into it
-        </h2>
-        <dl className="ingredients">
-          {INGREDIENTS.map(({ title, body }) => (
-            <div key={title}>
-              <dt>{title}</dt>
-              <dd>{body}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      {/* The record turns beside the line about losing track of time. */}
-      <section aria-labelledby="people" className="block people">
-        <div>
-          <h2 id="people" className="eyebrow">
-            For people in the groove
+      <div className="page">
+        <section aria-labelledby="why" className="block">
+          <h2 id="why" className="eyebrow">
+            Why we’re building it
           </h2>
-          <p className="statement">{AUDIENCE}</p>
-        </div>
-        <Record joined={false} />
-      </section>
+          <blockquote className="pull">{PULL_QUOTE}</blockquote>
+          <div className="prose">
+            {WHY.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </section>
 
-      <section aria-labelledby="lab" className="block">
-        <h2 id="lab" className="eyebrow">
-          {LAB.name}
-        </h2>
-        <p className="statement">{LAB.teaser.statement}</p>
-        <div className="prose">
-          <p>{LAB.teaser.body}</p>
-        </div>
-        <Link href={LAB.path} className="lab-link">
-          {LAB.teaser.link} →
-        </Link>
-      </section>
+        <section aria-labelledby="inside" className="block">
+          <h2 id="inside" className="eyebrow">
+            What goes into it
+          </h2>
+          <dl className="ingredients">
+            {INGREDIENTS.map(({ title, body }) => (
+              <div key={title}>
+                <dt>{title}</dt>
+                <dd>{body}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
-      <footer className="footer">
-        <FollowGroove />
-        <Link href={LAB.path} className="social">
-          <span className="eyebrow">For brands</span>
-          <span>{LAB.name} →</span>
-        </Link>
-        <Link href={PRIVACY.path} className="social">
-          <span className="eyebrow">The fine print</span>
-          <span>{PRIVACY.name} →</span>
-        </Link>
-      </footer>
+        {/* The record turns beside the line about losing track of time. */}
+        <section aria-labelledby="people" className="block people">
+          <div>
+            <h2 id="people" className="eyebrow">
+              For people in the groove
+            </h2>
+            <p className="statement">{AUDIENCE}</p>
+          </div>
+          <Record joined={false} />
+        </section>
+
+        <section aria-labelledby="lab" className="block">
+          <h2 id="lab" className="eyebrow">
+            {LAB.name}
+          </h2>
+          <p className="statement">{LAB.teaser.statement}</p>
+          <div className="prose">
+            <p>{LAB.teaser.body}</p>
+          </div>
+          <Link href={LAB.path} className="lab-link">
+            {LAB.teaser.link} →
+          </Link>
+        </section>
+
+        <footer className="footer">
+          <FollowGroove />
+          <Link href={LAB.path} className="social">
+            <span className="eyebrow">For brands</span>
+            <span>{LAB.name} →</span>
+          </Link>
+          <Link href={PRIVACY.path} className="social">
+            <span className="eyebrow">The fine print</span>
+            <span>{PRIVACY.name} →</span>
+          </Link>
+        </footer>
+      </div>
     </main>
   );
 }

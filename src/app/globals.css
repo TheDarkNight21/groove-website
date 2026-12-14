@@ -120,19 +120,25 @@ body {
   letter-spacing: -0.03em;
 }
 
-/* The homepage's bar stays at the top of the screen down the whole page. Its Pre-order
-   link is hidden until the hero's own button has scrolled away. */
+/* The homepage's bar stays at the top of the screen down the whole page. Over the hero
+   it is part of the black stage; once the hero's button has scrolled away it turns
+   white, gets an edge, and offers Pre-order. */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 10;
+  background: var(--hero-stage);
+  color: #fff;
+  transition: background-color 200ms var(--ease-settle), color 200ms var(--ease-settle), box-shadow 200ms var(--ease-settle);
+}
+.topbar .topline {
   align-items: center;
   min-height: 4.25rem;
   padding-block: 0.75rem;
-  background: var(--background);
 }
-/* Once it offers Pre-order the page is scrolling under it, so it gets an edge. */
-.topbar:has([data-shown="true"]) {
+.topbar[data-shown="true"] {
+  background: var(--background);
+  color: var(--foreground);
   box-shadow: 0 1px 0 var(--hairline);
 }
 .topbar-buy {
@@ -140,7 +146,7 @@ body {
   opacity: 0;
   transition: opacity 200ms var(--ease-settle), visibility 0s 200ms;
 }
-.topbar-buy[data-shown="true"] {
+.topbar[data-shown="true"] .topbar-buy {
   visibility: visible;
   opacity: 1;
   transition: opacity 200ms var(--ease-settle);
@@ -161,35 +167,58 @@ body {
   outline-offset: 3px;
 }
 
-/* The bar and the hero fill exactly the first screen, on every size: the can, the
-   words and the button are all in it, and nothing below shows until you scroll. svh is
-   the viewport with the browser's bars showing, which is what a page loads into on a
-   phone. */
+/* The first screen is a black stage, edge to edge: the photograph's own backdrop, so
+   the white can is the brightest thing on it. The bar and the hero fill exactly the
+   first screen, on every size: the can, the words and the button are all in it, and
+   the white page starts at the fold. svh is the viewport with the browser's bars
+   showing, which is what a page loads into on a phone. */
 .first-screen {
   display: grid;
   min-height: calc(100vh - 4.25rem);
   min-height: calc(100svh - 4.25rem);
+  background: var(--hero-stage);
+  color: #fff;
+}
+.first-screen > .page {
+  display: grid;
 }
 
-/* Phones: the can above, at most about two fifths of the screen, the words under it. */
+/* Phones: the can above, under half the screen, the words under it. */
 .hero {
   display: grid;
   grid-template-rows: auto auto;
-  gap: clamp(1rem, 3svh, 2rem);
+  gap: clamp(0.75rem, 2svh, 1.5rem);
   align-content: center;
   justify-items: start;
-  padding-block: 0 clamp(1.5rem, 5svh, 4rem);
+  padding-block: 0 clamp(1.25rem, 4svh, 3rem);
 }
-/* The photograph's white is the page's white, so it needs no frame. */
 .hero-picture {
   display: contents;
 }
+/* The photograph's edges are feathered into the stage, so it has no frame. The can
+   settles into place once, on load: it rises a little and comes to rest. It is never
+   faded in, so the page's main picture counts as shown at once. */
 .hero-can {
   justify-self: center;
   width: auto;
-  height: min(42svh, 26rem);
+  height: auto;
+  max-height: min(44svh, 30rem);
   max-width: 100%;
-  object-fit: contain;
+  mask-image:
+    linear-gradient(to right, transparent, #000 16% 84%, transparent),
+    linear-gradient(transparent, #000 5% 90%, transparent);
+  mask-composite: intersect;
+  animation: hero-settle 1100ms var(--ease-settle) 120ms backwards;
+}
+@keyframes hero-settle {
+  from {
+    transform: translateY(3svh) scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-can {
+    animation: none;
+  }
 }
 .hero-copy {
   display: flex;
@@ -201,29 +230,48 @@ body {
 .hero .lede {
   max-width: 38ch;
   text-wrap: balance;
+  color: rgb(255 255 255 / 0.62);
 }
 .hero-buy {
   width: 100%;
   margin-top: clamp(1.25rem, 3svh, 2rem);
 }
+/* On the black stage the button is the white one. */
+.hero .preorder-button {
+  background: #fff;
+  color: #000;
+}
+.hero .preorder-button:focus-visible {
+  outline-color: #fff;
+}
 .hero-facts {
   margin-top: 0.875rem;
   font-size: 0.875rem;
-  color: var(--muted);
+  color: rgb(255 255 255 / 0.5);
+}
+@media (prefers-contrast: more) {
+  .hero .lede,
+  .hero-facts {
+    color: rgb(255 255 255 / 0.85);
+  }
 }
 
-/* Wide screens: the words on the left margin, the can standing tall on the right. */
+/* Wide screens: the words on the left margin, the can standing the full height of
+   the stage on the right. The headline steps down so the can leads. */
 @media (min-width: 900px) {
   .hero {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto;
     align-items: center;
     gap: clamp(2rem, 6vw, 6rem);
-    padding-block: 0 clamp(2rem, 6svh, 5rem);
+    padding-block: 0;
   }
   .hero-can {
     order: 2;
-    height: min(78svh, 46rem);
+    max-height: calc(100svh - 4.25rem);
+  }
+  .hero .display {
+    font-size: clamp(2.5rem, 4.6vw, 4.25rem);
   }
   .hero-buy {
     width: auto;
@@ -1403,7 +1451,7 @@ body {
     padding-block: 0 1rem;
   }
   .hero-can {
-    height: 36svh;
+    max-height: 40svh;
   }
   .display {
     font-size: clamp(1.75rem, 8.5vw, 2.25rem);
@@ -1424,7 +1472,7 @@ body {
 /* Phones held sideways: the can beside the words, as on a desktop, so the headline
    and the button fit in a screen only ~270-430 px tall. */
 @media (orientation: landscape) and (max-height: 500px) {
-  .topbar {
+  .topbar .topline {
     min-height: 3.25rem;
     padding-block: 0.25rem;
   }
@@ -1440,7 +1488,7 @@ body {
   }
   .hero-can {
     order: 2;
-    height: 78svh;
+    max-height: calc(100svh - 3.25rem);
   }
   .display {
     font-size: clamp(1.5rem, 9svh, 2.25rem);

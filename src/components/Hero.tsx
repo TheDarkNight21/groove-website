@@ -16,8 +16,12 @@ const SRC_SET = (Object.keys(image.widths) as (keyof typeof image.widths)[])
 
 // The first screen, in the order a first visitor asks: what it is (the can itself),
 // why you'd want it (the headline and one line), where to get it (the button). The
-// photograph's backdrop is the page's own white, so it has no frame. It is the largest
-// thing on the screen, so it loads first.
+// first screen is a black stage, the colour of the photograph's own backdrop, so the
+// white can is the brightest thing on it. The photograph is the largest thing on the
+// screen, so it loads first.
+// The black the photograph stands on, measured from the photograph itself.
+export const HERO_STAGE = image.stage;
+
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">

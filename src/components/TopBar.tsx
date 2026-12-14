@@ -7,8 +7,9 @@ import { PreorderLink } from "@/components/analytics/PreorderLink";
 export const offersPreorder = (heroButtonInView: boolean): boolean => !heroButtonInView;
 
 // The homepage's top bar: the wordmark, and a Pre-order link once the hero's button
-// has scrolled away. It stays with the reader down the page. Without JavaScript the
-// link never shows and the hero's button is the way to buy.
+// has scrolled away. It stays with the reader down the page: black while the hero's
+// black stage is under it, white from then on. Without JavaScript the link never shows
+// and the hero's button is the way to buy.
 export function TopBar({ name, label, watchId }: { name: string; label: string; watchId: string }) {
   const [heroButtonInView, setHeroButtonInView] = useState(true);
   useEffect(() => {
@@ -24,13 +25,15 @@ export function TopBar({ name, label, watchId }: { name: string; label: string; 
     return () => observer.disconnect();
   }, [watchId]);
   return (
-    <div id="top-bar" className="topline topbar">
-      <span className="wordmark">{name}</span>
-      <span className="topbar-buy" data-shown={offersPreorder(heroButtonInView)}>
-        <PreorderLink from="top-bar" className="topbar-button">
-          {label}
-        </PreorderLink>
-      </span>
+    <div id="top-bar" className="topbar" data-shown={offersPreorder(heroButtonInView)}>
+      <div className="page topline">
+        <span className="wordmark">{name}</span>
+        <span className="topbar-buy">
+          <PreorderLink from="top-bar" className="topbar-button">
+            {label}
+          </PreorderLink>
+        </span>
+      </div>
     </div>
   );
 }

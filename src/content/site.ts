@@ -37,9 +37,9 @@ export const SITE = {
 // The hero's picture of the can. It is a generated image of a can not yet made, so the
 // words describe the can and never call it a photograph of the product.
 export const HERO = {
-  alt: "The Miami Groove can, cold and wet with condensation, on white: MIAMI round the top, a black record on an orange splash, groove, sparkling energy drink, peach pineapple.",
+  alt: "The Miami Groove can, cold and wet with condensation, on black: MIAMI round the top, a black record on an orange splash, groove, sparkling energy drink, peach pineapple.",
   // How wide the can is drawn: beside the words on a wide screen, above them on a phone.
-  sizes: "(min-width: 900px) 30vw, 55vw",
+  sizes: "(min-width: 900px) 42vw, 80vw",
 } as const;
 
 export const SHORT_VERSION =

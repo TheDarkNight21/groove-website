@@ -21,7 +21,8 @@ export type ProductImage = {
 
 // A photo in the /preorder gallery or on the thanks page. Two kinds share the shape:
 // studio pictures of the Miami can as it is now (V3.4: the orange splash behind the
-// record; generated images, 2026-12-11, cropped to 4:5 and nothing else), and the line on
+// record; generated images, 2026-12-11, cropped to 4:5, the front view with the stray
+// marks at the can's edges taken out as scripts/hero-image.py does), and the line on
 // the back of the can (a Blender render). They picture a can that is not yet made, so no
 // caption calls one a photograph of the product. Each 4:5 source is committed in
 // assets/products/ and `npm run stage-photos` scales and encodes it into
@@ -64,7 +65,7 @@ export type Product = {
   readonly weightOz: number;
   readonly image: ProductImage;
   // The photos on /preorder, in order: the can front on, the can from above, and last
-  // the line on the back of the can. The homepage's picture is not among them: the buyer
+  // the line on the back of the can. The homepage's picture (the can on black) is not among them: the buyer
   // has just seen it (Faris, 2026-11-26).
   readonly gallery: readonly [StagePhoto, ...StagePhoto[]];
   // The photo beside the order on the thanks page: one the buyer has not seen yet, so
@@ -108,9 +109,9 @@ export const CATALOG: readonly Product[] = [
     },
     gallery: [
       stagePhoto(
-        "miami-black",
-        "v34-black.png",
-        "The Miami Groove can, cold and wet, standing on black, front on: MIAMI round the top, a black record on an orange splash, groove, sparkling energy drink, peach pineapple, 12 fl oz, 120 mg caffeine.",
+        "miami-white",
+        "v34-white.png",
+        "The Miami Groove can, cold and wet, standing on white, front on: MIAMI round the top, a black record on an orange splash, groove, sparkling energy drink, peach pineapple, 12 fl oz, 120 mg caffeine.",
         "12 fl oz. 120 mg caffeine.",
       ),
       stagePhoto(
