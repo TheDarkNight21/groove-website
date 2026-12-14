@@ -13,8 +13,6 @@ import { AUDIENCE, INGREDIENTS, SITE, WHY } from "@/content/site";
 import { checkoutConfig } from "@/lib/checkout/config";
 import { FollowGroove } from "@/components/FollowGroove";
 
-// The pull quote is the founders' line from WHY[0], set on its own.
-const PULL_QUOTE = "We learned that the hard way, with our own teeth.";
 
 // Tells search engines who the site belongs to and where else the brand lives.
 const STRUCTURED_DATA = {
@@ -73,9 +71,9 @@ export default function Home() {
           <h2 id="why" className="eyebrow">
             Why we’re building it
           </h2>
-          <blockquote className="pull">{PULL_QUOTE}</blockquote>
+          <blockquote className="pull">{WHY.quote}</blockquote>
           <div className="prose">
-            {WHY.map((p) => (
+            {WHY.paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>

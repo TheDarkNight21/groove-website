@@ -45,10 +45,17 @@ export const HERO = {
 export const SHORT_VERSION =
   "Groove is a premium sparkling energy drink for creators and people devoted to their craft. It gives you clean, steady energy that gets you into the work and keeps you there, without the harsh spike or the hard crash.";
 
-export const WHY = [
-  "Most energy drinks are among the most acidic things you can drink, far more acidic than coffee. We learned that the hard way, with our own teeth.",
-  "Groove is our answer: an energy drink designed from the ground up to be gentler on enamel, closer to coffee than to soda.",
-] as const;
+// The founders' own account: the pull quote, then one idea a paragraph (the brothers,
+// why one of them saw the damage first, the answer). No saliva percentage is given:
+// studies agree on "less", not on one figure.
+export const WHY = {
+  quote: "We ran on energy drinks. My teeth paid for it first.",
+  paragraphs: [
+    "We’re two brothers. While we were working hard and hunting for jobs, energy drinks got us through the long days. It took us a while to see what they were doing to our teeth.",
+    "I have type 1 diabetes, so I saw it sooner. Energy drinks are among the most acidic things you can drink, far more acidic than coffee. Saliva neutralizes that acid and protects your teeth, and people with diabetes often make less of it. Less saliva means less protection.",
+    "Diabetes taught me to read every label. So we asked why an energy drink needs artificial sweeteners and a list that long, when a shorter, simpler list does the job. Groove is our answer: caffeine from green coffee beans, stevia leaf and a little organic cane sugar. We’re formulating it with a professional lab to be much less acidic.",
+  ],
+} as const;
 
 export const INGREDIENTS = [
   {
