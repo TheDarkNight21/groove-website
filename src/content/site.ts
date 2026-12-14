@@ -5,12 +5,12 @@ export const SITE = {
   name: "groove",
   // The production address. Canonical URLs, share cards and the sitemap all derive from it.
   url: "https://www.groovedrinks.com",
-  tagline: "Chasing ambition shouldn’t damage your health.",
+  tagline: "Ambition shouldn’t cost you your health.",
   description:
     "Groove is a premium sparkling energy drink for creators and people devoted to their craft.",
   // The one line under the hero's headline: what it is and why you'd want it. The
   // comparison with coffee, the story and the caffeine live further down.
-  pitch: "A sparkling energy drink made healthy and simple, most of all for your teeth.",
+  pitch: "A simple, natural sparkling energy drink, made with your teeth in mind.",
   // In the page description and on the share image, not on the page itself: the hero's
   // button says it.
   status: "Pre-orders open.",
