@@ -8,9 +8,11 @@ export const SITE = {
   tagline: "Energy for the flow state.",
   description:
     "Groove is a premium sparkling energy drink for creators and people devoted to their craft.",
-  // The hero under the headline: the problem, then Groove. The story and the caffeine live further down.
-  pitch:
-    "Most energy drinks are far more acidic than coffee, and hard on your teeth. Groove is a sparkling energy drink designed to be gentler on enamel.",
+  // The one line under the hero's headline: what it is and why you'd want it. The
+  // comparison with coffee, the story and the caffeine live further down.
+  pitch: "A sparkling energy drink, designed to be gentler on your teeth.",
+  // In the page description and on the share image, not on the page itself: the hero's
+  // button says it.
   status: "Pre-orders open.",
   // Where to follow Groove: one group, both accounts post the same content (Faris,
   // 2026-11-07). The footer of the homepage and the Lab shows it under `follow`, /thanks
@@ -30,6 +32,14 @@ export const SITE = {
       href: "https://www.instagram.com/drink.groove",
     },
   ],
+} as const;
+
+// The hero's picture of the can. It is a generated image of a can not yet made, so the
+// words describe the can and never call it a photograph of the product.
+export const HERO = {
+  alt: "The Miami Groove can, cold and wet with condensation, on white: MIAMI round the top, a black record on an orange splash, groove, sparkling energy drink, peach pineapple.",
+  // How wide the can is drawn: beside the words on a wide screen, above them on a phone.
+  sizes: "(min-width: 900px) 30vw, 55vw",
 } as const;
 
 export const SHORT_VERSION =

@@ -1,18 +1,15 @@
 import Link from "next/link";
-import { PreorderLink } from "@/components/analytics/PreorderLink";
 import { SectionWatch } from "@/components/analytics/SectionWatch";
 import { WarmStripe } from "@/components/checkout/WarmStripe";
-import { Hero } from "@/components/Hero";
-import { FlavorName } from "@/components/product/FlavorName";
-import { StagePicture } from "@/components/product/StagePicture";
+import { HERO_BUY_ID, Hero } from "@/components/Hero";
+import { Record } from "@/components/Record";
+import { TopBar } from "@/components/TopBar";
 import { PACK_PRICE_CENTS, TERMS } from "@/components/PreorderCta";
-import { CATALOG } from "@/content/catalog";
 import { LAB } from "@/content/lab";
 import { PRIVACY } from "@/content/privacy";
 import { PREORDER } from "@/content/preorder";
 import { AUDIENCE, INGREDIENTS, SITE, WHY } from "@/content/site";
 import { checkoutConfig } from "@/lib/checkout/config";
-import { formatUsd } from "@/lib/preorder";
 import { FollowGroove } from "@/components/FollowGroove";
 
 // The pull quote is the founders' line from WHY[0], set on its own.
@@ -60,32 +57,12 @@ export default function Home() {
       {/* JSON can't close the script tag once "<" is escaped. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(STRUCTURED_DATA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(PRODUCT_DATA) }} />
-      {/* The first screen is the record and the pitch alone: the can waits below the fold. */}
+      {/* The first screen: the can, why you'd want it, and the button. The bar stays
+          with the reader and offers Pre-order once the hero's button is out of view. */}
+      <TopBar name={SITE.name} label={PREORDER.button} watchId={HERO_BUY_ID} />
       <div className="first-screen">
-        <div className="topline">
-          <span className="wordmark">{SITE.name}</span>
-          <span className="eyebrow">{SITE.status}</span>
-        </div>
-
         <Hero />
       </div>
-
-      {/* The first scroll answers "what is it?": the 12-pack, box and can. */}
-      <section aria-labelledby="the-can" className="showcase">
-        <StagePicture photo={CATALOG[0].showcase} className="showcase-shot" />
-        <div className="showcase-copy">
-          <p className="eyebrow">{CATALOG[0].flavor}</p>
-          <h2 id="the-can" className="showcase-name">
-            <FlavorName product={CATALOG[0]} />
-          </h2>
-          <p className="showcase-facts">
-            {PREORDER.cansPerPack} cans · {formatUsd(PACK_PRICE_CENTS)} · Ships {PREORDER.shipWindow}
-          </p>
-          <PreorderLink from="the-can" className="preorder-button">
-            {PREORDER.button} · {formatUsd(PACK_PRICE_CENTS)}
-          </PreorderLink>
-        </div>
-      </section>
 
       <section aria-labelledby="why" className="block">
         <h2 id="why" className="eyebrow">
@@ -113,11 +90,15 @@ export default function Home() {
         </dl>
       </section>
 
-      <section aria-labelledby="people" className="block">
-        <h2 id="people" className="eyebrow">
-          For people in the groove
-        </h2>
-        <p className="statement">{AUDIENCE}</p>
+      {/* The record turns beside the line about losing track of time. */}
+      <section aria-labelledby="people" className="block people">
+        <div>
+          <h2 id="people" className="eyebrow">
+            For people in the groove
+          </h2>
+          <p className="statement">{AUDIENCE}</p>
+        </div>
+        <Record joined={false} />
       </section>
 
       <section aria-labelledby="lab" className="block">

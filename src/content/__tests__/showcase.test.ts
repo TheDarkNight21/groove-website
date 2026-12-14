@@ -18,11 +18,8 @@ describe("stage photos", () => {
   it("are 4:5, the shape of the tiles they fill", () => {
     for (const s of photos()) expect(s.width / s.height, s.name).toBeCloseTo(4 / 5, 9);
   });
-  it("show no photo twice in the gallery, and not the homepage's, which the buyer has just seen", () => {
-    for (const p of CATALOG) {
-      expect(p.gallery.map((g) => g.name), p.sku).not.toContain(p.showcase.name);
-      expect(new Set(p.gallery.map((g) => g.name)).size, p.sku).toBe(p.gallery.length);
-    }
+  it("show no photo twice in the gallery", () => {
+    for (const p of CATALOG) expect(new Set(p.gallery.map((g) => g.name)).size, p.sku).toBe(p.gallery.length);
   });
   it("keep the thanks page's photo out of the gallery, so it is new to the buyer", () => {
     for (const p of CATALOG) expect(p.gallery.map((g) => g.name), p.sku).not.toContain(p.thanks.name);

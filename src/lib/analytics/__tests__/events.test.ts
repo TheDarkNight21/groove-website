@@ -4,6 +4,7 @@ import { analyticsConfig } from "../config";
 import {
   CHECKOUT_STEPS,
   HOME_SECTIONS,
+  PREORDER_SOURCES,
   MIN_SPIN_DEG,
   failureCode,
   carriesSecret,
@@ -41,7 +42,7 @@ const anyEvent: fc.Arbitrary<AnalyticsEvent> = fc.oneof(
     turnedDeg: fc.nat(),
     flingDegPerSec: fc.nat(),
   }),
-  fc.record({ kind: fc.constant("preorder_clicked" as const), from: section }),
+  fc.record({ kind: fc.constant("preorder_clicked" as const), from: fc.constantFrom(...PREORDER_SOURCES) }),
   fc.record({ kind: fc.constant("gallery_slide_viewed" as const), index: fc.nat() }),
   fc.record({ kind: fc.constant("checkout_opened" as const) }),
   fc.record({ kind: fc.constant("checkout_unavailable" as const), reason: fc.constantFrom("stripe-js" as const, "session" as const, "field" as const) }),
