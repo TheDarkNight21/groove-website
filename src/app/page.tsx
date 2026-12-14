@@ -9,6 +9,7 @@ import { PACK_PRICE_CENTS, TERMS } from "@/components/PreorderCta";
 import { LAB } from "@/content/lab";
 import { PRIVACY } from "@/content/privacy";
 import { PREORDER } from "@/content/preorder";
+import { IngredientIcon } from "@/components/IngredientIcon";
 import { AUDIENCE, INGREDIENTS, SITE, WHY } from "@/content/site";
 import { checkoutConfig } from "@/lib/checkout/config";
 import { FollowGroove } from "@/components/FollowGroove";
@@ -84,8 +85,9 @@ export default function Home() {
             What goes into it
           </h2>
           <dl className="ingredients">
-            {INGREDIENTS.map(({ title, body }) => (
+            {INGREDIENTS.map(({ icon, title, body }) => (
               <div key={title}>
+                <IngredientIcon name={icon} />
                 <dt>{title}</dt>
                 <dd>{body}</dd>
               </div>

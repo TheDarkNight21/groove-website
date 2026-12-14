@@ -317,6 +317,27 @@ body {
     grid-template-columns: 1fr 1fr;
   }
 }
+/* One line icon per item, each in its own colour: orange for the caffeine (the can's
+   orange), blue for the acid, green for the plants, violet for the lab. All four are
+   dark enough to read on white. */
+.ingredient-icon {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-bottom: 0.875rem;
+}
+.ingredient-icon[data-icon="bean"] {
+  color: #e2560f;
+}
+.ingredient-icon[data-icon="droplet"] {
+  color: #1d6fe8;
+}
+.ingredient-icon[data-icon="sprout"] {
+  color: #1f8a4c;
+}
+.ingredient-icon[data-icon="microscope"] {
+  color: #7a4fe0;
+}
 .ingredients dt {
   font-weight: 500;
   letter-spacing: -0.01em;

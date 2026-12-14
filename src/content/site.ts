@@ -59,18 +59,22 @@ export const WHY = {
 
 export const INGREDIENTS = [
   {
+    icon: "bean",
     title: "Smoother energy",
     body: "About 120 mg of caffeine from green coffee beans. That’s enough to feel it, with a gentler comedown.",
   },
   {
+    icon: "droplet",
     title: "Less acid, by design",
     body: "We’re formulating for lower acidity.",
   },
   {
+    icon: "sprout",
     title: "Real ingredients",
     body: "Organic cane sugar, stevia leaf, and natural sources wherever we can use them.",
   },
   {
+    icon: "microscope",
     title: "Backed by research",
     body: "Built with a professional lab and grounded in the dental science on enamel erosion.",
   },
