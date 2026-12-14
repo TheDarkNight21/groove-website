@@ -48,10 +48,9 @@ export const SHORT_VERSION =
 // The founders' own account, kept short: the pull quote, what explains it, the answer. No saliva percentage is given:
 // studies agree on "less", not on one figure.
 export const WHY = {
-  quote: "We ran on energy drinks. My teeth paid for it first.",
+  quote: "I have type 1 diabetes, and I ran on energy drinks. My teeth paid for it first.",
   paragraphs: [
-    "We’re two brothers. Energy drinks got us through long days of work and job hunting. They’re far more acidic than coffee. Saliva protects teeth from acid, and I have type 1 diabetes, which often means less saliva.",
-    "So we’re formulating Groove with a lab to be much less acidic.",
+    "Energy drinks are far more acidic than coffee. Saliva protects teeth from acid, and diabetes often means less of it. So my brother and I are making Groove with a lab to be much less acidic.",
   ],
 } as const;
 
@@ -62,7 +61,7 @@ export const INGREDIENTS = [
   },
   {
     title: "Less acid, by design",
-    body: "We’re formulating for lower acidity, so your mouth recovers faster after every sip.",
+    body: "We’re formulating for lower acidity.",
   },
   {
     title: "Real ingredients",
