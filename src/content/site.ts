@@ -45,29 +45,75 @@ export const HERO = {
 export const SHORT_VERSION =
   "Groove is a premium sparkling energy drink for creators and people devoted to their craft. It gives you clean, steady energy that gets you into the work and keeps you there, without the harsh spike or the hard crash.";
 
-export const WHY = [
-  "Most energy drinks are among the most acidic things you can drink, far more acidic than coffee. We learned that the hard way, with our own teeth.",
-  "Groove is our answer: an energy drink designed from the ground up to be gentler on enamel, closer to coffee than to soda.",
-] as const;
+// Why Groove exists, on the black stage under the hero: the founders' line set large,
+// then the problem and the answer in a sentence each.
+export const WHY = {
+  quote: "We learned that the hard way, with our own teeth.",
+  lines: [
+    "Most energy drinks are far more acidic than coffee.",
+    "Groove is designed to be gentler on enamel.",
+  ],
+} as const;
 
+// The aim, drawn as a line from energy drinks to coffee with a mark where Groove's recipe
+// is aimed. The mark's place is worked out from pH figures, none of which is printed on
+// the page:
+//   target  the lab brief's target for Groove ("pH: Near / At 4.00", formulation proposal
+//           of 2026-11-12). A TARGET, not a measurement: no can has been tested.
+//   from/to typical published pH of a leading energy drink (about 3.4) and of black
+//           coffee (about 5.0). TO VERIFY against a cited source before launch.
+// pH is itself a logarithmic scale, so equal steps along the line are equal steps in pH.
+export const AIM = {
+  from: { label: "Most energy drinks", ph: 3.4 },
+  to: { label: "Coffee", ph: 5.0 },
+  target: { label: "Where we’re aiming", ph: 4.0 },
+  note: "Formulated with a professional lab. We’ll publish the measured pH when the final can is tested.",
+  alt: "A line from most energy drinks to coffee, with a mark between them where Groove is aiming.",
+} as const;
+
+// What goes into the can, one picture each. The facts are the lab brief's (2026-11-12):
+// 120 mg caffeine; a Reb M, stevia and cane sugar sweetener system with no sucralose;
+// under 20 calories a serving (a target); vitamin C and B vitamins (amounts not yet set).
+// The pictures are generated stand-ins (assets/home/SOURCE.txt), so the words under them
+// name the ingredient and never call a picture a photograph.
 export const INGREDIENTS = [
   {
-    title: "Smoother energy",
-    body: "About 120 mg of caffeine from green coffee beans. That’s enough to feel it, with a gentler comedown.",
+    image: "green-coffee-bean",
+    title: "120 mg caffeine",
+    body: "Purified natural caffeine from green coffee beans.",
+    alt: "Four unroasted green coffee beans.",
   },
   {
-    title: "Less acid, by design",
-    body: "We’re formulating for lower acidity, so your mouth recovers faster after every sip.",
+    image: "stevia",
+    title: "Stevia Reb M",
+    body: "From the stevia leaf: the part that tastes closest to sugar. No sucralose.",
+    alt: "A sprig of fresh stevia leaves.",
   },
   {
-    title: "Real ingredients",
-    body: "Organic cane sugar, stevia leaf, and natural sources wherever we can use them.",
+    image: "cane-sugar",
+    title: "Organic cane sugar",
+    body: "A little real sugar. Under 20 calories a can is the target.",
+    alt: "A cut piece of sugar cane beside a small heap of golden cane sugar.",
   },
   {
-    title: "Backed by research",
-    body: "Built with a professional lab and grounded in the dental science on enamel erosion.",
+    image: "vitamin-c",
+    title: "Vitamin C",
+    body: "In every can, with B vitamins.",
+    alt: "A small heap of fine white vitamin C powder.",
   },
 ] as const;
+
+// The can itself, held on screen while the ingredients go into it and it opens.
+export const CAN = {
+  closedAlt: "The Miami Groove can seen from above, cold and wet, its orange tab closed.",
+  openAlt: "The Miami Groove can seen from above, cold and wet, just opened.",
+} as const;
+
+// The carton and the can on black, beside the last Pre-order button.
+export const PACK = {
+  alt: "The Miami Groove can, wet, in front of its white twelve-pack carton, on black.",
+  sizes: "(min-width: 900px) 52vw, 100vw",
+} as const;
 
 export const AUDIENCE =
   "Groove is for the ones who lose track of time.";

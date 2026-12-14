@@ -1,0 +1,47 @@
+{
+  "ingredients": {
+    "green-coffee-bean": {
+      "src": "/home/green-coffee-bean.webp",
+      "width": 720,
+      "height": 720
+    },
+    "stevia": {
+      "src": "/home/stevia.webp",
+      "width": 720,
+      "height": 720
+    },
+    "cane-sugar": {
+      "src": "/home/cane-sugar.webp",
+      "width": 720,
+      "height": 720
+    },
+    "vitamin-c": {
+      "src": "/home/vitamin-c.webp",
+      "width": 720,
+      "height": 720
+    }
+  },
+  "can": {
+    "closed": "/home/can-closed.webp",
+    "open": "/home/can-open.webp",
+    "width": 1000,
+    "height": 1916,
+    "mouth": [
+      0.5,
+      0.1087
+    ]
+  },
+  "pack": {
+    "width": 1795,
+    "height": 1346,
+    "stage": "#070707",
+    "widths": {
+      "1x": 900,
+      "2x": 1795
+    },
+    "srcs": {
+      "1x": "/home/pack-1x.webp",
+      "2x": "/home/pack-2x.webp"
+    }
+  }
+}
