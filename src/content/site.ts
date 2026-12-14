@@ -6,6 +6,8 @@ export const SITE = {
   // The production address. Canonical URLs, share cards and the sitemap all derive from it.
   url: "https://www.groovedrinks.com",
   tagline: "Ambition shouldn’t cost you your health.",
+  // The words in the headline set in the can’s orange.
+  taglineAccent: "your health",
   description:
     "Groove is a premium sparkling energy drink for creators and people devoted to their craft.",
   // The one line under the hero's headline: what it is and why you'd want it. The
@@ -49,6 +51,8 @@ export const SHORT_VERSION =
 // studies agree on "less", not on one figure.
 export const WHY = {
   quote: "I have type 1 diabetes, and I ran on energy drinks. My teeth paid for it first.",
+  // The phrase in the paragraphs set in full black, so a skimmer catches the answer.
+  emphasis: "far less acid",
   paragraphs: [
     "Energy drinks are far more acidic than coffee.",
     "Saliva shields your teeth from acid, and diabetes leaves you with less of it.",

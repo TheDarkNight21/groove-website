@@ -13,3 +13,12 @@ describe("ingredient icons", () => {
     expect(new Set(icons).size).toBe(icons.length);
   });
 });
+
+import { SITE, WHY } from "@/content/site";
+
+describe("accented phrases", () => {
+  it("are words that are really in the copy, so the accent can't silently vanish", () => {
+    expect(SITE.tagline).toContain(SITE.taglineAccent);
+    expect(WHY.paragraphs.some((p) => p.includes(WHY.emphasis))).toBe(true);
+  });
+});

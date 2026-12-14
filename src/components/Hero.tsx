@@ -1,4 +1,5 @@
 import { PreorderLink } from "@/components/analytics/PreorderLink";
+import { Emphasis } from "@/components/Emphasis";
 import { PACK_PRICE_CENTS } from "@/components/PreorderCta";
 import image from "@/content/hero-image.json";
 import { PREORDER } from "@/content/preorder";
@@ -40,7 +41,7 @@ export function Hero() {
       </picture>
       <div className="hero-copy">
         <h1 id="hero-title" className="display">
-          {SITE.tagline}
+          <Emphasis line={SITE.tagline} phrase={SITE.taglineAccent} />
         </h1>
         <p className="lede">{SITE.pitch}</p>
         <div id={HERO_BUY_ID} className="hero-buy">
