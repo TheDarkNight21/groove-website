@@ -202,7 +202,7 @@ body {
   justify-self: center;
   width: auto;
   height: auto;
-  max-height: min(44svh, 30rem);
+  max-height: min(41svh, 30rem);
   max-width: 100%;
   mask-image:
     linear-gradient(to right, transparent, #000 16% 84%, transparent),
@@ -230,7 +230,7 @@ body {
 .hero .display {
   font-size: clamp(2rem, 8.6vw, 2.5rem);
 }
-/* Two even lines, never one word left alone on a third. */
+/* Three even lines, never one word left alone on the last. */
 .hero .lede {
   max-width: 38ch;
   text-wrap: balance;
@@ -1455,7 +1455,7 @@ body {
     padding-block: 0 1rem;
   }
   .hero-can {
-    max-height: 40svh;
+    max-height: 35svh;
   }
   .display {
     font-size: clamp(1.75rem, 8.5vw, 2.25rem);

@@ -10,7 +10,7 @@ export const SITE = {
     "Groove is a premium sparkling energy drink for creators and people devoted to their craft.",
   // The one line under the hero's headline: what it is and why you'd want it. The
   // comparison with coffee, the story and the caffeine live further down.
-  pitch: "A sparkling energy drink, made natural and simple.",
+  pitch: "A sparkling energy drink made healthy and simple, most of all for your teeth.",
   // In the page description and on the share image, not on the page itself: the hero's
   // button says it.
   status: "Pre-orders open.",
