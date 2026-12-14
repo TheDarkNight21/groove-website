@@ -226,6 +226,10 @@ body {
   align-items: flex-start;
   width: 100%;
 }
+/* The headline is a full sentence: sized so it sits in three even lines. */
+.hero .display {
+  font-size: clamp(2rem, 8.6vw, 2.5rem);
+}
 /* Two even lines, never one word left alone on a third. */
 .hero .lede {
   max-width: 38ch;
@@ -271,7 +275,7 @@ body {
     max-height: calc(100svh - 4.25rem);
   }
   .hero .display {
-    font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+    font-size: clamp(2.25rem, 3.9vw, 3.6rem);
   }
   .hero-buy {
     width: auto;
