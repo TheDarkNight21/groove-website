@@ -9,37 +9,12 @@ import { PACK_PRICE_CENTS, TERMS } from "@/components/PreorderCta";
 import { LAB } from "@/content/lab";
 import { PRIVACY } from "@/content/privacy";
 import { PREORDER } from "@/content/preorder";
-import { AIM, INGREDIENTS, PACK, SITE, WHY } from "@/content/site";
-import { CATALOG, LINE_PHOTO_NAME } from "@/content/catalog";
-import pictures from "@/content/home-images.json";
-import { AimLine } from "@/components/home/AimLine";
-import { Reveal } from "@/components/home/Reveal";
-import { PreorderLink } from "@/components/analytics/PreorderLink";
-import { StagePicture } from "@/components/product/StagePicture";
-import { aimBetween } from "@/lib/scroll";
-import { formatUsd } from "@/lib/preorder";
+import { AUDIENCE, INGREDIENTS, SITE, WHY } from "@/content/site";
 import { checkoutConfig } from "@/lib/checkout/config";
 import { FollowGroove } from "@/components/FollowGroove";
 
-// The flavour on sale.
-const [MIAMI] = CATALOG;
-
-// The can's back, with the line printed on it: the pre-order gallery's picture of it.
-const LINE_PHOTO = MIAMI.gallery.find((photo) => photo.name === LINE_PHOTO_NAME);
-
-// The black chapters: the top bar goes black over anything with this class.
-const DARK = "chapter-dark";
-
-// The buttons the top bar gives way to.
-const PACK_BUY_ID = "pack-buy";
-const BUY_IDS = [HERO_BUY_ID, PACK_BUY_ID] as const;
-
-// Where on the line Groove is aimed, from the figures beside the copy.
-const AIM_AT = aimBetween(AIM.from.ph, AIM.to.ph, AIM.target.ph);
-
-const PACK_SRC_SET = (Object.keys(pictures.pack.widths) as (keyof typeof pictures.pack.widths)[])
-  .map((tag) => `${pictures.pack.srcs[tag]} ${pictures.pack.widths[tag]}w`)
-  .join(", ");
+// The pull quote is the founders' line from WHY[0], set on its own.
+const PULL_QUOTE = "We learned that the hard way, with our own teeth.";
 
 // Tells search engines who the site belongs to and where else the brand lives.
 const STRUCTURED_DATA = {
@@ -84,103 +59,53 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(STRUCTURED_DATA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(PRODUCT_DATA) }} />
       {/* The first screen: the can, why you'd want it, and the button, on a black stage.
-          The bar stays with the reader and offers Pre-order while neither of the page's
-          own buttons is in view. */}
-      <TopBar name={SITE.name} label={PREORDER.button} watchIds={BUY_IDS} darkSelector={`.${DARK}`} />
-      <div className={`first-screen ${DARK}`}>
+          The bar stays with the reader and offers Pre-order once the hero's button is
+          out of view. */}
+      <TopBar name={SITE.name} label={PREORDER.button} watchId={HERO_BUY_ID} />
+      <div className="first-screen">
         <div className="page">
           <Hero />
         </div>
       </div>
 
-      {/* Why, still on the black stage: the founders' line, then the aim drawn as a line. */}
-      <div className={DARK}>
-        <div className="page">
-          <section aria-labelledby="why" className="block why">
-            <h2 id="why" className="eyebrow">
-              Why we’re building it
-            </h2>
-            <blockquote className="pull">{WHY.quote}</blockquote>
-            <div className="prose">
-              {WHY.lines.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-            <AimLine from={AIM.from} to={AIM.to} target={AIM.target} aim={AIM_AT} alt={AIM.alt} />
-            <p className="aim-note">{AIM.note}</p>
-          </section>
-        </div>
-      </div>
-
       <div className="page">
-        <section aria-labelledby="inside" className="block">
-          <h2 id="inside" className="eyebrow">
-            What goes into it
+        <section aria-labelledby="why" className="block">
+          <h2 id="why" className="eyebrow">
+            Why we’re building it
           </h2>
-          <div className="ingredients">
-            {INGREDIENTS.map(({ image, title, body, alt }) => (
-              <Reveal key={title} className="ingredient">
-                <picture className="ingredient-picture">
-                  <img src={pictures.ingredients[image].src} alt={alt} width={pictures.ingredients[image].width} height={pictures.ingredients[image].height} loading="lazy" decoding="async" />
-                </picture>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </Reveal>
+          <blockquote className="pull">{PULL_QUOTE}</blockquote>
+          <div className="prose">
+            {WHY.map((p) => (
+              <p key={p}>{p}</p>
             ))}
           </div>
         </section>
 
-        {/* The can says the line; the record turns beside it. */}
+        <section aria-labelledby="inside" className="block">
+          <h2 id="inside" className="eyebrow">
+            What goes into it
+          </h2>
+          <dl className="ingredients">
+            {INGREDIENTS.map(({ title, body }) => (
+              <div key={title}>
+                <dt>{title}</dt>
+                <dd>{body}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {/* The record turns beside the line about losing track of time. */}
         <section aria-labelledby="people" className="block people">
-          {LINE_PHOTO && (
-            <Reveal className="people-photo">
-              <StagePicture photo={LINE_PHOTO} />
-            </Reveal>
-          )}
-          <div className="people-words">
+          <div>
             <h2 id="people" className="eyebrow">
               For people in the groove
             </h2>
-            {/* The can says the line (the photo, and its alt text), so it isn't set again. */}
-            <Record joined={false} />
+            <p className="statement">{AUDIENCE}</p>
           </div>
+          <Record joined={false} />
         </section>
-      </div>
 
-      {/* The last screen before the Lab: the carton, the price, and the button again. */}
-      <div className={DARK}>
-        <div className="page">
-          <section aria-labelledby="pack" className="block pack">
-            <picture className="pack-picture">
-              <img
-                src={pictures.pack.srcs["1x"]}
-                srcSet={PACK_SRC_SET}
-                sizes={PACK.sizes}
-                alt={PACK.alt}
-                width={pictures.pack.width}
-                height={pictures.pack.height}
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-            <div className="pack-words">
-              <h2 id="pack" className="pull">
-                {PREORDER.cansPerPack} cans. {formatUsd(PACK_PRICE_CENTS)}.
-              </h2>
-              <p className="pack-facts">
-                Ships {PREORDER.shipWindow}. {PREORDER.refund}
-              </p>
-              <div id={PACK_BUY_ID} className="pack-buy">
-                <PreorderLink from="pack" className="preorder-button">
-                  {PREORDER.button} · {formatUsd(PACK_PRICE_CENTS)}
-                </PreorderLink>
-              </div>
-            </div>
-          </section>
-        </div>
-      </div>
-
-      <div className="page">
         <section aria-labelledby="lab" className="block">
           <h2 id="lab" className="eyebrow">
             {LAB.name}

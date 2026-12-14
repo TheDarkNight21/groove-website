@@ -139,10 +139,6 @@ export const CATALOG: readonly Product[] = [
   },
 ];
 
-// The gallery picture of the line on the back of the can; the homepage shows it too,
-// beside the record.
-export const LINE_PHOTO_NAME = "miami-line";
-
 // Every stage photo a product uses, on any page: what gets encoded and checked.
 export const stagePhotosOf = (p: Product): readonly StagePhoto[] => [...p.gallery, p.thanks];
 

@@ -3,12 +3,12 @@
 // browser, server.ts in the webhook) sends it. No event carries an email, a name, an
 // address or card data: each property below is a number, a flag or a fixed word.
 
-export const HOME_SECTIONS = ["why", "inside", "people", "pack", "lab"] as const;
+export const HOME_SECTIONS = ["why", "inside", "people", "lab"] as const;
 export type HomeSection = (typeof HOME_SECTIONS)[number];
 
-// Where on the homepage a Pre-order button was pressed: the hero's, the one beside the
-// carton near the end, or the top bar's that takes over while neither is on screen.
-export const PREORDER_SOURCES = ["hero", "top-bar", "pack"] as const;
+// Where on the homepage a Pre-order button was pressed: the hero's, or the top bar's
+// that takes over once the hero's has scrolled away.
+export const PREORDER_SOURCES = ["hero", "top-bar"] as const;
 export type PreorderSource = (typeof PREORDER_SOURCES)[number];
 
 export const CHECKOUT_STEPS = ["contact", "shipping", "payment"] as const;
