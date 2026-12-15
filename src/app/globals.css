@@ -187,18 +187,31 @@ body {
    showing, which is what a page loads into on a phone. */
 .first-screen {
   display: grid;
-  min-height: calc(100vh - 4.25rem);
-  min-height: calc(100svh - 4.25rem);
-  /* Safari on iPhone draws the page behind its floating address bar. The black runs to
-     the bottom of the whole screen (lvh), and the padding is the bar's share of it, so
-     the can, the words and the button are still laid out in the part no bar covers. */
-  min-height: calc(100lvh - 4.25rem);
-  padding-bottom: calc(100lvh - 100svh);
+  /* Safari on iPhone draws the page behind its floating address bar, and no CSS unit
+     measures that strip. So the stage is not cut to the screen: the can, the words and
+     the button are laid out in the visible screen (svh), and below them the black runs
+     on by --tail, so black is what shows behind the bar. */
+  --tail: 0rem;
+  min-height: calc(100vh - 4.25rem + var(--tail));
+  min-height: calc(100svh - 4.25rem + var(--tail));
+  padding-bottom: var(--tail);
   background: var(--hero-stage);
   color: #fff;
 }
 .first-screen > .page {
   display: grid;
+}
+/* Phones and upright tablets: Safari's bar and the home indicator are about 100 px. */
+@media (max-width: 899px) {
+  .first-screen {
+    --tail: 8rem;
+  }
+}
+/* Tablets held sideways (touch, no mouse): a thinner bar. */
+@media (min-width: 900px) and (hover: none) {
+  .first-screen {
+    --tail: 5rem;
+  }
 }
 
 /* Phones: the can above, under half the screen, the words under it. */
@@ -1609,8 +1622,8 @@ body {
     padding-block: 0.25rem;
   }
   .first-screen {
-    min-height: calc(100svh - 3.25rem);
-    min-height: calc(100lvh - 3.25rem);
+    --tail: 5rem;
+    min-height: calc(100svh - 3.25rem + var(--tail));
   }
   .hero {
     grid-template-columns: minmax(0, 1fr) auto;

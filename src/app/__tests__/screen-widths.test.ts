@@ -25,11 +25,13 @@ describe("globals.css screen widths", () => {
     const allowed: readonly number[] = [...CEILINGS, ...EXCEPTIONS];
     expect(widths("max").filter((w) => !allowed.includes(w))).toEqual([]);
   });
-  it("runs the black first screen to the bottom of the whole screen, with the browser bar's share as padding", () => {
+  it("lays the first screen out in the visible screen and runs the black on below it by a tail", () => {
     const rule = css.match(/\.first-screen \{[^}]*\}/)?.[0] ?? "";
-    expect(rule).toContain("min-height: calc(100lvh - 4.25rem)");
-    expect(rule).toContain("padding-bottom: calc(100lvh - 100svh)");
-    // The fallback for browsers without lvh comes first, so lvh wins where it exists.
-    expect(rule.indexOf("100svh - 4.25rem")).toBeLessThan(rule.indexOf("100lvh - 4.25rem"));
+    expect(rule).toContain("min-height: calc(100svh - 4.25rem + var(--tail))");
+    expect(rule).toContain("padding-bottom: var(--tail)");
+    // No unit measures the strip under Safari's floating bar; lvh was tried and did not reach it.
+    expect(css).not.toMatch(/\d+lvh/);
+    const narrow = css.match(/@media \(max-width: 899px\) \{\s*\.first-screen \{[^}]*\}/)?.[0] ?? "";
+    expect(narrow).toContain("--tail: 8rem");
   });
 });
