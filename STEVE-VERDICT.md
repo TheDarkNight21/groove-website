@@ -42,6 +42,17 @@ test written for Steve's rule is removed with it.
 - The ink is 2:1 on white, so it is set only at heading size, never on small text.
 - The hero stays black and white. It is Groove, not one flavour.
 
+## 2026-12-15: Faris's changes to the rule
+
+- The screen orange is the one printed on the current can (V3.4): `#FB6932`, the only
+  orange in the can's wrap artwork. It replaces the earlier `#FFA06A` proposal as the
+  catalog's `accent`, so the site and the can show one orange.
+- The buy buttons turn that orange, with black words, while a mouse is over them. Faris
+  asked for this; it replaces "buttons stay black or white in every state". At rest they
+  are still black or white, and the hero at rest is still black and white.
+- Hero button size (Steve): phone unchanged; tablets capped at 360 px wide; laptops and up
+  about 240 x 56 with the label at the lede's size. The pay button on /preorder is unchanged.
+
 ## Still open
 
 Steve's last point: the UI was never the real problem. The grey studio stage turns the orange

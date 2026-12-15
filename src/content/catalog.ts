@@ -72,12 +72,10 @@ export type Product = {
   // The photo beside the order on the thanks page: one the buyer has not seen yet, so
   // it is never one of the gallery's (2026-11-26). Miami: the can just opened.
   readonly thanks: StagePhoto;
-  // The flavor's color: the ink printed on the can and the box (Miami: PANTONE 1565 C,
-  // #FFA06A on screens, the same orange as the record in the Instagram carousels). The
-  // stage photos show it darker (#B26C41) because of the studio light; the page uses the
-  // ink itself, Faris's choice on 2026-11-18. Used once on a page: the city in the
-  // product's name on /preorder, as MIAMI is the orange word on the
-  // can. It is 2:1 on white, so it is only ever set at heading size. Buttons stay black.
+  // The flavor's color: the orange printed on the current can (Miami V3.4: #FB6932, the
+  // one orange in the can's wrap artwork; Faris's choice on 2026-12-15, replacing the
+  // earlier #FFA06A proposal). Used on the city in the product's name, as MIAMI is the
+  // orange word on the can, and on the buy buttons while a mouse is over them.
   readonly accent: string;
 };
 
@@ -135,7 +133,7 @@ export const CATALOG: readonly Product[] = [
       "The Miami Groove can just opened, its orange tab lifted, on orange.",
       "Order received.",
     ),
-    accent: "#ffa06a",
+    accent: "#fb6932",
   },
 ];
 

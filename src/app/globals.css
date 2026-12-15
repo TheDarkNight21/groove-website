@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* Screen widths. Every width query in this file uses one of these four steps (a test
+   holds it to that), so a layout changes at the same widths on every page:
+     600px   large phones and small tablets
+     720px   tablets held upright (an iPad mini is 744 wide)
+     900px   tablets held sideways, and laptops
+     1200px  desktops
+   One exception: 420px, for the narrowest phones (the pack stepper). */
+
 /* Brand: black on white, Geist Mono only. No dark-mode inversion. */
 :root {
   --background: #ffffff;
@@ -8,7 +16,8 @@
   --muted: rgb(0 0 0 / 0.55);
   --hairline: rgb(0 0 0 / 0.12);
   /* Errors only: used where something went wrong. The one other color is the flavor's
-     own, on the city in the product's name (the catalog's accent, set inline). */
+     own (the catalog's accent, the orange printed on the can): on the city in the
+     product's name, and on the buy buttons under a mouse (--accent, set on <html>). */
   --danger: #c8102e;
   /* The can is near-white (#f0f0f0); it stands on this quiet grey, as in the can viewer. */
   --stage: #f3f3f3;
@@ -103,7 +112,9 @@ body {
   width: 100%;
   max-width: 78rem;
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  /* Clear of the notch when a phone is held sideways (the page runs edge to edge). */
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
   overflow-x: clip;
 }
 
@@ -161,6 +172,8 @@ body {
   color: var(--background);
   font-size: 0.9375rem;
   letter-spacing: -0.01em;
+  transition: transform 160ms var(--ease-settle), background-color 200ms var(--ease-settle),
+    color 200ms var(--ease-settle);
 }
 .topbar-button:focus-visible {
   outline: 2px solid var(--foreground);
@@ -176,6 +189,11 @@ body {
   display: grid;
   min-height: calc(100vh - 4.25rem);
   min-height: calc(100svh - 4.25rem);
+  /* Safari on iPhone draws the page behind its floating address bar. The black runs to
+     the bottom of the whole screen (lvh), and the padding is the bar's share of it, so
+     the can, the words and the button are still laid out in the part no bar covers. */
+  min-height: calc(100lvh - 4.25rem);
+  padding-bottom: calc(100lvh - 100svh);
   background: var(--hero-stage);
   color: #fff;
 }
@@ -239,6 +257,30 @@ body {
 .hero-buy {
   width: 100%;
   margin-top: clamp(1.25rem, 3svh, 2rem);
+}
+/* Tablets held upright: the can over one column of words, the column centred under it
+   and no wider than a comfortable line. The pill keeps its phone width instead of
+   stretching wider than the headline. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .hero-copy {
+    max-width: 34rem;
+    justify-self: center;
+  }
+  .hero .display {
+    font-size: clamp(2.5rem, 5.2vw, 3.25rem);
+  }
+  .hero-buy {
+    max-width: 22.5rem;
+  }
+}
+/* Laptops and up: a slightly larger pill, its label the size of the sentence above it. */
+@media (min-width: 900px) {
+  .hero .preorder-button {
+    min-height: 3.5rem;
+    min-width: 15rem;
+    padding-inline: 2rem;
+    font-size: clamp(1rem, 1.3vw, 1.125rem);
+  }
 }
 /* On the black stage the button is the white one. */
 .hero .preorder-button {
@@ -306,6 +348,29 @@ body {
     top / 100% 1px no-repeat;
 }
 
+/* Reading text grows a little with the screen: 16 px on a phone, 18 px on a desktop. */
+.prose,
+.ingredients {
+  font-size: clamp(1rem, 0.6vw + 0.5rem, 1.125rem);
+}
+
+/* Laptops and up: the story's opening line on the left, the rest of it beside it, in
+   the same two columns as the record's section below. */
+@media (min-width: 900px) {
+  .why {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 8vw, 4rem);
+    align-items: start;
+  }
+  .why .eyebrow {
+    grid-column: 1 / -1;
+  }
+  .why .prose {
+    margin-top: 2.5rem;
+  }
+}
+
 .ingredients {
   margin-top: 2.5rem;
   display: grid;
@@ -315,6 +380,13 @@ body {
 @media (min-width: 720px) {
   .ingredients {
     grid-template-columns: 1fr 1fr;
+  }
+}
+/* Desktops: the four in one row, across the page. */
+@media (min-width: 1200px) {
+  .ingredients {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: none;
   }
 }
 /* One line icon per item, each in its own colour: orange for the caffeine (the can's
@@ -352,7 +424,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 2rem 4rem;
-  padding-block: 3rem 4rem;
+  padding-block: 3rem calc(4rem + env(safe-area-inset-bottom));
   background:
     linear-gradient(to right, transparent, var(--hairline) 15%, var(--hairline) 85%, transparent)
     top / 100% 1px no-repeat;
@@ -705,7 +777,8 @@ body {
   color: var(--background);
   font-size: 1rem;
   letter-spacing: -0.01em;
-  transition: transform 160ms var(--ease-settle), opacity 160ms var(--ease-settle);
+  transition: transform 160ms var(--ease-settle), opacity 160ms var(--ease-settle),
+    background-color 200ms var(--ease-settle), color 200ms var(--ease-settle);
 }
 .preorder-button:active {
   transform: scale(0.96);
@@ -1013,19 +1086,32 @@ body {
   color: var(--muted);
 }
 
-@media (min-width: 900px) {
+/* Tablets held upright: the photo beside the order, a little narrower than it. */
+@media (min-width: 720px) {
   .buy {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
     align-items: start;
   }
   .buy-shot {
     position: sticky;
     top: 1rem;
-    height: min(calc(100svh - 7rem), 46rem);
-    border-radius: 1.5rem;
+    height: auto;
+    width: 100%;
   }
   .buy-panel {
     margin-inline: 0;
+  }
+}
+@media (min-width: 900px) {
+  .buy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .buy-shot {
+    position: sticky;
+    top: 1rem;
+    height: min(calc(100svh - 7rem), 46rem);
+    width: auto;
+    border-radius: 1.5rem;
   }
 }
 
@@ -1181,7 +1267,7 @@ body {
 }
 
 /* Tablets: a bigger tile with the caption under it. */
-@media (min-width: 640px) {
+@media (min-width: 600px) {
   .gallery {
     --tile-h: min(52svh, 52rem);
     --arrow: 2.75rem;
@@ -1190,15 +1276,15 @@ body {
     border-radius: 1.5rem;
   }
 }
-@media (min-width: 640px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 600px) and (hover: hover) and (pointer: fine) {
   .gallery {
     --lane: calc(var(--arrow) + 1rem);
   }
 }
 
-/* Computers: the tile fills its column (no taller than the screen) and the whole
-   gallery stays in view while the checkout scrolls past. */
-@media (min-width: 900px) {
+/* Beside the order (tablets and up): the tile fills its column (no taller than the
+   screen) and the whole gallery stays in view while the checkout scrolls past. */
+@media (min-width: 720px) {
   .gallery {
     position: sticky;
     top: 1rem;
@@ -1206,6 +1292,20 @@ body {
   .gallery-stage {
     width: 100%;
     max-width: calc((100svh - 7rem) * 0.8 + 2 * var(--lane));
+  }
+}
+
+/* Beside the order in a narrow column (tablet width, with a mouse): the arrows sit on
+   the photo's edges instead of in lanes beside it, so the photo keeps the column. */
+@media (min-width: 720px) and (max-width: 899px) and (hover: hover) and (pointer: fine) {
+  .gallery {
+    --lane: 0rem;
+  }
+  .gallery-arrow-prev {
+    left: 0.5rem;
+  }
+  .gallery-arrow-next {
+    right: 0.5rem;
   }
 }
 
@@ -1510,6 +1610,7 @@ body {
   }
   .first-screen {
     min-height: calc(100svh - 3.25rem);
+    min-height: calc(100lvh - 3.25rem);
   }
   .hero {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1570,4 +1671,35 @@ body {
   content: "";
   position: absolute;
   inset: -0.25rem;
+}
+
+/* Buy buttons under a mouse: the pill fades to the flavour's colour with black words and
+   lifts one pixel. Only where there is a real pointer, so a tap on a phone never leaves
+   the button stuck in its hover colour. The press (scale) still wins while held. */
+@media (hover: hover) and (pointer: fine) {
+  a.preorder-button:hover,
+  button.preorder-button:hover:not(:disabled),
+  a.topbar-button:hover {
+    background: var(--accent);
+    color: #000;
+    transform: translateY(-1px);
+  }
+  a.preorder-button:active,
+  button.preorder-button:active:not(:disabled),
+  a.topbar-button:active {
+    transform: scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  a.preorder-button:hover,
+  button.preorder-button:hover:not(:disabled),
+  a.topbar-button:hover {
+    transform: none;
+  }
+}
+
+/* The buy buttons' words are bold, at rest and under a mouse. */
+.preorder-button,
+.topbar-button {
+  font-weight: 700;
 }

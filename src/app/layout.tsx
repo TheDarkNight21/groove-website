@@ -1,6 +1,8 @@
+import type { CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { CATALOG } from "@/content/catalog";
 import { SITE } from "@/content/site";
 import { BRAND_COLORS } from "@/lib/record-art";
 import "./globals.css";
@@ -35,6 +37,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: BRAND_COLORS.paper,
   colorScheme: "light",
+  // The page runs to the screen's edges; the lanes keep clear of the notch themselves.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -42,6 +46,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${geistMono.variable} h-full antialiased`}
+      // The flavour's colour from the catalog, for the buy buttons' hover state.
+      style={{ "--accent": CATALOG[0].accent } as CSSProperties}
     >
       <body className="min-h-full flex flex-col">
         {children}

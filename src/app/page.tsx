@@ -68,7 +68,7 @@ export default function Home() {
       </div>
 
       <div className="page">
-        <section aria-labelledby="why" className="block">
+        <section aria-labelledby="why" className="block why">
           <h2 id="why" className="eyebrow">
             Why we’re building it
           </h2>
