@@ -51,11 +51,9 @@ export const SHORT_VERSION =
 export const WHY = {
   quote: "I have type 1 diabetes, and I ran on energy drinks. My teeth paid for it first.",
   paragraphs: [
-    "My little brother and I got through the same long days on the same cans.",
-    "Energy drinks are far more acidic than coffee. Saliva shields your teeth from acid, and diabetes leaves you with less of it, so it showed on mine first.",
-    "Then it showed on his. He doesn’t have diabetes. It only took longer.",
+    "Energy drinks are far more acidic than coffee. Saliva shields your teeth from acid, and diabetes leaves you with less of it.",
+    "Then it showed on my little brother’s teeth. Same cans, no diabetes. It just took longer.",
     "So the two of us are making one with far less acid, and fewer, natural ingredients.",
-    "Long hours shouldn’t be paid for with your body.",
   ],
 } as const;
 
